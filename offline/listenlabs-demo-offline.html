@@ -74,7 +74,8 @@
   .dot.in{transform:none}
   .dot:hover{transform:scale(1.35)}
   .dot.pick{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--blue)}
-  .legend{display:flex;align-items:center;gap:16px;margin-top:14px;font-size:12.5px;color:#666;white-space:nowrap}
+  .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:14px;font-size:12.5px;color:#666}
+  .legend span{white-space:nowrap}
   .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px}
   .legend .sp{flex:1}
   .tbl{margin-top:16px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -88,6 +89,18 @@
   .theme small{font-size:12px;color:var(--blue);font-weight:600}
   .theme b{display:block;margin-top:4px;font-size:14px;font-weight:500}
   .theme p{margin:8px 0 0;font-size:13px;line-height:1.5;color:#555;font-style:italic}
+  .said{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+  .said h4{margin:0 0 6px;font-size:14.5px;font-weight:500}
+  .qt{display:flex;gap:12px;padding:12px 6px;border-radius:8px;cursor:pointer;transition:background .15s}
+  .qt:hover{background:#f6f6fb}
+  .qt .av{width:32px;height:32px;font-size:12px;flex:none}
+  .qt .qb{flex:1;min-width:0}
+  .qt .qn{display:flex;align-items:center;gap:8px;font-size:13px;color:#666}
+  .qt .qn b{color:#222;font-weight:500}
+  .qt .tagA,.qt .tagB,.qt .tagN{font-size:11px;font-weight:600;padding:1px 6px;border-radius:3px}
+  .tagA{background:#e3e5ff;color:var(--blue)}.tagB{background:#eef0fd;color:#5a60d8}.tagN{background:#f0f0f0;color:#777}
+  .qt p{margin:4px 0 0;font-size:14px;line-height:1.5;color:#333}
+  .more{margin:4px 0 0 6px;font-size:13px;color:var(--blue)}
   .fade{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
   .fade.on{opacity:1;transform:none}
   .subj .row{display:grid;grid-template-columns:24px 1fr 150px;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
@@ -101,7 +114,7 @@
   .twin[hidden]{display:none}
   @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
   .tw-h{display:flex;align-items:center;gap:12px}
-  .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#8b90ef,#1b22d1);color:#fff;display:grid;place-items:center;font-weight:600}
+  .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#4a50e0,#1b22d1);color:#fff;letter-spacing:.02em;display:grid;place-items:center;font-weight:600}
   .tw-h b{display:block;font-size:15px;font-weight:600}
   .tw-h span{font-size:12.5px;color:#777}
   .tw-x{margin-left:auto;color:#999}
@@ -224,24 +237,25 @@
               <div class="theme"><small>23% of twins</small><b>Points feel far away</b><p>“Double points sound nice, but I won’t see that value until my next pair.”</p></div>
               <div class="theme"><small>34% of twins</small><b>Members love the Run Club extras</b><p>“I’m already in NTO Rewards. Free socks and double points feel like a thank-you.”</p></div>
             </div>
+            <div class="said"><h4>What twins said</h4><div id="said"></div><button class="more" id="more-said">Show more responses</button></div>
           </div>
           <div class="msg fade" id="q2"></div>
           <div class="run fade" id="run2"><span class="ring"></span><span>Testing subject lines with 300 runner twins…</span></div>
           <div class="card subj fade" id="subj">
             <div class="res-h"><h3>Which subject line would make you open the launch email?</h3><span class="fit">Panel fit: <b>High</b> · 296 of 300 could answer</span></div>
-            <p class="lead"><mark>Line 1 leads.</mark>Twins respond to the product name up front, then the launch-week offer.</p>
-            <div class="row"><b>1</b><span>Meet Corvara: your fastest miles start here</span><span class="bar">48%<i data-w="48"></i></span></div>
-            <div class="row"><b>2</b><span>15% off the all-new Corvara, this week only</span><span class="bar">37%<i data-w="37"></i></span></div>
+            <p class="lead"><mark>The launch-week offer leads.</mark>Twins open for the 15% offer first, then the product name.</p>
+            <div class="row"><b>1</b><span>15% off the new Corvara during launch week</span><span class="bar">49%<i data-w="49"></i></span></div>
+            <div class="row"><b>2</b><span>Meet Corvara: your fastest miles start here</span><span class="bar">36%<i data-w="36"></i></span></div>
             <div class="row"><b>3</b><span>Built for every mile. Say hello to Corvara</span><span class="bar">15%<i data-w="15"></i></span></div>
-            <p class="note">Suggested: lead with line 1 and use line 2 as the reminder send 3 days later.</p>
+            <p class="note">Suggested: lead with the 15% launch-week line, and use “Meet Corvara” for the reminder send 3 days later.</p>
           </div>
         </div>
       </div>
       <div class="twin" id="twin" hidden>
-        <div class="tw-h"><span class="av">JR</span><div><b>Jordan R.</b><span>Twin · 34 · Portland, OR</span></div><button class="tw-x" id="twin-x" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-        <div class="tw-tags"><i>Runs 4× a week</i><i>Training for a marathon</i><i>NTO Rewards member</i><i>Bought trail runners in 2025</i></div>
-        <div class="tw-pick">Chose <b>A: 15% off launch week</b></div>
-        <p>“I go through two pairs a year, so I’m picky about trying something new. A real discount in launch week gets me in the store to try Corvara on.”</p>
+        <div class="tw-h"><span class="av" id="tw-av">JR</span><div><b id="tw-name">Jordan R.</b><span id="tw-meta"></span></div><button class="tw-x" id="twin-x" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <div class="tw-tags" id="tw-tags"></div>
+        <div class="tw-pick" id="tw-pick"></div>
+        <p id="tw-quote"></p>
       </div>
       <div class="comp">
         <textarea id="ask" placeholder="Ask your Twins, or describe a new study" rows="2"></textarea>
@@ -290,14 +304,44 @@ const DOTS = [];
   for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
   const box = q('#dots');
   arr.forEach((k, i) => { const d = document.createElement('span'); d.className = 'dot'; d.dataset.k = k; d.dataset.i = i; box.appendChild(d); DOTS.push(d); }); }
+// every dot is a twin with a profile and an answer that fits their pick
+const FIRST = ['Jordan','Maya','Chris','Priya','Sam','Elena','Marcus','Aiko','Diego','Hannah','Leo','Zoe','Andre','Nina','Tyler','Grace','Omar','Lucia','Ben','Keisha','Ravi','Sofia','Jake','Mei','Noah','Ava','Isaac','Layla','Caleb','Tessa'];
+const CITY = ['Portland, OR','Denver, CO','Austin, TX','Seattle, WA','Boston, MA','Chicago, IL','San Diego, CA','Minneapolis, MN','Atlanta, GA','Salt Lake City, UT','Raleigh, NC','Phoenix, AZ','Brooklyn, NY','Boulder, CO','Nashville, TN'];
+const FREQ = ['Runs 2× a week','Runs 3× a week','Runs 4× a week','Runs 5× a week','Runs most days'];
+const GOAL = ['Training for a marathon','Training for a half marathon','Weekend 10K runner','Trail and road runner','Running for fitness','New to running','Run club regular','Treadmill + road runner'];
+const SAY = {
+  a: ['A real discount in launch week is what gets me to try a new shoe.','Running shoes aren’t cheap. 15% off makes trying Corvara an easy first step.','I’d rather save now than wait for points I’ll forget about.','If it’s 15% off the week it drops, I’m buying a pair on day one.','Discounts are simple. Points and freebies always come with fine print.','I’m not a Rewards member, so the discount is the only offer that helps me.','New shoes are a gamble until you’ve put miles on them. A discount lowers the risk.','15% off on a $140 shoe is real money. Socks I already have.','I’d tell my run club about 15% off. Nobody gets excited about points.','Launch-week pricing makes it feel like I’m getting in early on something new.'],
+  b: ['I buy two pairs a year, so double points add up fast for me.','Free Run Club socks are a nice touch, I always need more.','As a Rewards member, the points feel like a thank-you for sticking with NTO.','I’d buy Corvara anyway, so I want the extra points for my next pair.','Socks plus points feels like more value than a one-time discount.','Double points get me closer to my next reward. That’s worth more to me.'],
+  n: ['Either is fine. I’ll buy whichever shoe fits best.','Neither offer would change my decision. Fit and feel come first.','I need to try them on first. The offer won’t matter much to me.']
+};
+const PICKNAME = { a: 'A: 15% off launch week', b: 'B: Free socks + double points', n: 'No preference' };
+function twinData(i) {
+  const k = DOTS[i].dataset.k, h = n => (i * 2654435761 + n * 40503) % 4294967296;
+  const first = FIRST[h(1) % FIRST.length], last = String.fromCharCode(65 + h(2) % 26);
+  const member = k === 'b' ? h(3) % 10 < 9 : h(3) % 10 < 4;
+  return { k, name: `${first} ${last}.`, ini: first[0] + last, age: 22 + h(4) % 33, city: CITY[h(5) % CITY.length],
+    tags: [FREQ[h(6) % FREQ.length], GOAL[h(7) % GOAL.length], member ? 'NTO Rewards member' : 'Not a Rewards member'],
+    quote: SAY[k][h(8) % SAY[k].length] };
+}
 const PICK = DOTS.findIndex((d, i) => i > 100 && d.dataset.k === 'a');   // the twin we open in the demo
 DOTS[PICK].id = 'dot-pick';
+const JORDAN = { k: 'a', name: 'Jordan R.', ini: 'JR', age: 34, city: 'Portland, OR', tags: ['Runs 4× a week','Training for a marathon','NTO Rewards member'], quote: 'I go through two pairs a year, so I’m picky about trying something new. A real discount in launch week gets me in the store to try Corvara on.' };
+const twinOf = i => i === PICK ? JORDAN : twinData(i);
+// quotes under the results: a few A and B twins
+{ const pickA = DOTS.map((d, i) => i).filter(i => DOTS[i].dataset.k === 'a' && i !== PICK);
+  const pickB = DOTS.map((d, i) => i).filter(i => DOTS[i].dataset.k === 'b');
+  const seen = new Set(), uniq = arr => arr.filter(i => { const qt = twinData(i).quote; if (seen.has(qt)) return false; seen.add(qt); return true; });
+  const list = [PICK, ...uniq(pickA).slice(0, 3), ...uniq(pickB).slice(0, 2)], extra = [...uniq(pickA).slice(0, 3), ...uniq(pickB).slice(0, 2)];
+  const row = i => { const t = twinOf(i); return `<div class="qt" data-twin="${i}"><span class="av">${t.ini}</span><div class="qb"><div class="qn"><b>${t.name}</b>${t.age} · ${t.city}<span class="tag${t.k.toUpperCase()}">${t.k === 'n' ? 'No preference' : 'Chose ' + t.k.toUpperCase()}</span></div><p>“${t.quote}”</p></div></div>`; };
+  q('#said').innerHTML = list.map(row).join('');
+  q('#more-said').onclick = () => { q('#said').insertAdjacentHTML('beforeend', extra.map(row).join('')); q('#more-said').remove(); };
+}
 function dots(n) { DOTS.forEach((d, i) => { const on = i < n; d.classList.toggle('in', on); d.classList.toggle(d.dataset.k, on); }); }
 async function fillDots(alive) { for (let n = 0; n <= 300; n += 12) { if (!alive()) return; dots(n); await wait(28); } dots(300); }
 
 // ---------- conversation state ----------
 const Q1 = 'Which offer would make you more likely to buy the new Corvara running shoes at launch, and why? A: 15% off Corvara during launch week. B: free NTO Run Club socks with every pair, plus double points for NTO Rewards members.';
-const Q2 = 'Rank these three subject lines for the Corvara launch email: "Meet Corvara: your fastest miles start here", "15% off the all-new Corvara, this week only", "Built for every mile. Say hello to Corvara".';
+const Q2 = 'Rank these three subject lines for the Corvara launch email: "15% off the new Corvara during launch week", "Meet Corvara: your fastest miles start here", "Built for every mile. Say hello to Corvara".';
 const on = (sel, v) => q(sel).classList.toggle('on', v);
 function bars(sel, v) { document.querySelectorAll(sel + ' .bar i').forEach(b => b.style.width = v ? b.dataset.w + '%' : '0'); }
 function convo(stage) {   // 0 empty · 1 q1 asked · 2 results · 3 q2 asked · 4 subject results
@@ -310,14 +354,22 @@ function convo(stage) {   // 0 empty · 1 q1 asked · 2 results · 3 q2 asked ·
   q('#asked').hidden = stage < 1; q('#results').hidden = stage < 2;
 }
 function toBottom() { const t = q('#thread'); t.scrollTop = t.scrollHeight; }
-function twin(open) {
+function toEl(sel) { const t = q('#thread'), el = q(sel); t.scrollTop = el.offsetTop - 18; }
+function twin(open, idx = PICK) {
   const t = q('#twin'); t.hidden = !open; DOTS.forEach(d => d.classList.remove('pick'));
-  if (!open) return;
-  const d = q('#dot-pick'), r = d.getBoundingClientRect(), c = q('.chat').getBoundingClientRect();
+  if (!open) { t.dataset.shown = '0'; return; }
+  const w = twinOf(idx), d = DOTS[idx];
+  q('#tw-av').textContent = w.ini; q('#tw-name').textContent = w.name; q('#tw-meta').textContent = `Twin · ${w.age} · ${w.city}`;
+  q('#tw-tags').innerHTML = w.tags.map(x => `<i>${x}</i>`).join('');
+  q('#tw-pick').innerHTML = w.k === 'n' ? 'Had <b>no preference</b>' : `Chose <b>${PICKNAME[w.k]}</b>`;
+  q('#tw-quote').textContent = `“${w.quote}”`;
+  if (t.dataset.idx !== String(idx) || t.dataset.shown !== '1') { t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; }
+  t.dataset.idx = idx; t.dataset.shown = '1';
+  const r = d.getBoundingClientRect(), c = q('.chat').getBoundingClientRect();
   d.classList.add('pick');
-  t.style.left = Math.min(r.left - c.left - 20, c.width - 320) + 'px';
-  t.style.top = Math.max(10, r.top - c.top - t.offsetHeight - 14) + 'px';
-  if (r.top - c.top - t.offsetHeight - 14 < 10) t.style.top = (r.bottom - c.top + 14) + 'px';
+  t.style.left = Math.max(10, Math.min(r.left - c.left - 20, c.width - 320)) + 'px';
+  const above = r.top - c.top - t.offsetHeight - 14;
+  t.style.top = (above >= 10 ? above : r.bottom - c.top + 14) + 'px';
 }
 
 // ---------- typing (click the box, press any key; again to finish; → finishes too) ----------
@@ -338,6 +390,7 @@ async function typeAsk(alive = () => true) {
   const st = text === Q2 ? 4 : 1; if (STEP < st) STEP = st;
 }
 q('#ask').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !typing && q('#ask').value.trim()) { e.preventDefault(); const n = q('#ask').value === Q2 ? 5 : 2; if (n > STEP) playStep(n); return; }
   if (e.key.startsWith('Arrow') || e.key === 'Tab' || e.metaKey || e.ctrlKey) return;
   e.preventDefault(); if (typing) skipType = true; else typeAsk();
 });
@@ -355,7 +408,7 @@ async function askPanel(alive) {
   if (!alive()) return;
   q('#run1').hidden = true; q('#asked').hidden = false; on('#asked', true); toBottom();
   await wait(500); if (!alive()) return;
-  q('#results').hidden = false; on('#results', true); toBottom();
+  q('#results').hidden = false; on('#results', true); toEl('#results');
   await fillDots(alive); if (!alive()) return;
   bars('#results', true);
 }
@@ -381,8 +434,8 @@ function show(screen) {
 const STEPS = [
   /* 0 */ { screen: 'chat', set: () => { twin(false); convo(0); q('#ask').value = ''; ready(); } },
   /* 1 */ { screen: 'chat', press: '#ask', set: () => { twin(false); convo(0); q('#ask').value = Q1; ready(); }, play: a => typeAsk(a) },
-  /* 2 */ { screen: 'chat', press: '#send', set: () => { twin(false); convo(2); q('#ask').value = ''; ready(); toBottom(); }, play: a => askPanel(a) },
-  /* 3 */ { screen: 'chat', press: '#dot-pick', set: () => { convo(2); q('#ask').value = ''; ready(); requestAnimationFrame(() => twin(true)); }, play: async () => twin(true) },
+  /* 2 */ { screen: 'chat', press: '#send', set: () => { twin(false); convo(2); q('#ask').value = ''; ready(); toEl('#results'); }, play: a => askPanel(a) },
+  /* 3 */ { screen: 'chat', press: '#dot-pick', set: () => { convo(2); q('#ask').value = ''; ready(); toEl('#results'); requestAnimationFrame(() => twin(true)); }, play: async () => twin(true) },
   /* 4 */ { screen: 'chat', press: '#ask', set: () => { twin(false); convo(2); q('#ask').value = Q2; ready(); toBottom(); }, play: a => { twin(false); return typeAsk(a); } },
   /* 5 */ { screen: 'chat', press: '#send', set: () => { twin(false); convo(4); q('#ask').value = ''; ready(); toBottom(); }, play: a => askSubjects(a) },
   /* 6 */ { screen: 'chat', set: () => { twin(false); convo(4); toBottom(); } },
@@ -417,7 +470,9 @@ document.addEventListener('click', e => {
   if (t) { const n = +t.dataset.goStep; if (STEPS[n]) n > STEP ? playStep(n) : setStep(n); return; }
   if (e.target.closest('#send') && q('#ask').value.trim()) { const n = q('#ask').value === Q2 ? 5 : 2; if (n > STEP) playStep(n); return; }
   if (e.target.closest('#sug-offer') && STEP < 1) { playStep(1); return; }
-  const d = e.target.closest('.dot.in'); if (d) { if (d.id === 'dot-pick') { if (STEP < 3) playStep(3); else twin(true); } return; }
+  const d = e.target.closest('.dot.in'); if (d) { if (d.id === 'dot-pick' && STEP < 3) playStep(3); else twin(true, +d.dataset.i); return; }
+  const qt = e.target.closest('[data-twin]'); if (qt) { const i = +qt.dataset.twin; DOTS[i].scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => twin(true, i), 450); return; }
+  if (e.target.closest('#more-said')) return;
   if (e.target.closest('#twin-x') || (!e.target.closest('#twin') && !q('#twin').hidden)) twin(false);
 });
 
@@ -440,7 +495,8 @@ let fromHistory = false;
 function syncUrl() { if (fromHistory) return; const want = STEPS[STEP].screen === 'details' ? '#details' : ''; if ((location.hash || '') !== want) history.pushState(null, '', want || location.pathname + location.search); }
 function applyUrl() { fromHistory = true; setStep(location.hash === '#details' ? 6 : 0); fromHistory = false; }
 addEventListener('popstate', applyUrl);
-addEventListener('resize', () => { if (!q('#twin').hidden) twin(true); });
+addEventListener('resize', () => { if (!q('#twin').hidden) twin(true, +q('#twin').dataset.idx); });
+q('#thread').addEventListener('scroll', () => { if (!q('#twin').hidden) twin(true, +q('#twin').dataset.idx); });
 document.body.classList.add('no-anim'); applyUrl();
 requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('no-anim')));
 
