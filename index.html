@@ -109,20 +109,30 @@
   .subj .row .bar{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13.5px}
   .subj .row .bar i{display:block;height:5px;border-radius:3px;background:var(--blue);width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
   .subj .note{margin-top:12px;font-size:13px;color:#666}
-  /* twin profile popover */
-  .twin{position:absolute;z-index:5;width:300px;background:#fff;border:1px solid var(--line2);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:16px 18px;animation:pop .22s cubic-bezier(.2,.7,.2,1)}
-  .twin[hidden]{display:none}
-  @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
-  .tw-h{display:flex;align-items:center;gap:12px}
+  /* twin profile: slide-out panel from the right */
+  .twin{position:absolute;top:0;right:0;bottom:0;z-index:6;width:min(400px,92%);background:#fff;border-left:1px solid var(--line2);box-shadow:-12px 0 30px rgba(0,0,0,.08);
+        display:flex;flex-direction:column;transform:translateX(104%);transition:transform .38s cubic-bezier(.2,.7,.2,1);visibility:hidden}
+  .twin.open{transform:none;visibility:visible}
+  .tw-top{flex:none;display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 14px 0 20px;border-bottom:1px solid var(--line);font-size:13.5px;color:#666}
+  .tw-x{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;color:#777}
+  .tw-x:hover{background:#f2f2f4}
+  .tw-body{flex:1;min-height:0;overflow:auto;padding:22px 20px 24px}
+  .tw-body.swap{animation:fadeUp .3s ease-out}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .tw-h{display:flex;align-items:center;gap:14px}
   .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#4a50e0,#1b22d1);color:#fff;letter-spacing:.02em;display:grid;place-items:center;font-weight:600}
-  .tw-h b{display:block;font-size:15px;font-weight:600}
-  .tw-h span{font-size:12.5px;color:#777}
-  .tw-x{margin-left:auto;color:#999}
-  .tw-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-  .tw-tags i{font-style:normal;font-size:12px;background:#f2f2f4;border-radius:4px;padding:3px 8px;color:#444}
-  .tw-pick{margin-top:12px;font-size:13px}
-  .tw-pick b{color:var(--blue)}
-  .twin p{margin:10px 0 0;font-size:13.5px;line-height:1.55;color:#333;font-style:italic}
+  .av.big{width:52px;height:52px;font-size:17px}
+  .tw-h b{display:block;font-size:18px;font-weight:600}
+  .tw-h span{font-size:13px;color:#777}
+  .tw-h .av{color:#fff;font-size:17px}
+  .tw-sec{margin-top:24px}
+  .tw-sec small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#999;margin-bottom:10px}
+  .tw-pick{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:5px;background:#e3e5ff;color:var(--blue)}
+  .tw-pick.b{background:#eef0fd;color:#5a60d8}.tw-pick.n{background:#f0f0f0;color:#777}
+  .twin p{margin:12px 0 0;font-size:15px;line-height:1.6;color:#222}
+  .twin dl{display:grid;grid-template-columns:120px 1fr;gap:10px 12px;margin:0;font-size:14px}
+  .twin dt{color:#888}.twin dd{margin:0}
+  .tw-panel{font-size:13.5px!important;color:#555!important}
   /* composer */
   .comp{flex:none;width:min(820px,calc(100% - 48px));margin:0 auto 14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;box-shadow:0 -12px 24px rgba(251,251,251,.9)}
   .comp textarea{width:100%;border:0;outline:0;resize:none;font:inherit;font-size:15px;color:var(--ink);background:transparent;height:46px;line-height:1.5}
@@ -251,12 +261,15 @@
           </div>
         </div>
       </div>
-      <div class="twin" id="twin" hidden>
-        <div class="tw-h"><span class="av" id="tw-av">JR</span><div><b id="tw-name">Jordan R.</b><span id="tw-meta"></span></div><button class="tw-x" id="twin-x" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-        <div class="tw-tags" id="tw-tags"></div>
-        <div class="tw-pick" id="tw-pick"></div>
-        <p id="tw-quote"></p>
-      </div>
+      <aside class="twin" id="twin" aria-label="Twin profile">
+        <div class="tw-top"><span>Twin profile</span><button class="tw-x" id="twin-x" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <div class="tw-body">
+          <div class="tw-h"><span class="av big" id="tw-av">JR</span><div><b id="tw-name">Jordan R.</b><span id="tw-meta"></span></div></div>
+          <div class="tw-sec"><small>Answer</small><div class="tw-pick" id="tw-pick"></div><p id="tw-quote"></p></div>
+          <div class="tw-sec"><small>Profile</small><dl id="tw-prof"></dl></div>
+          <div class="tw-sec"><small>Panel</small><p class="tw-panel" id="tw-panel"></p></div>
+        </div>
+      </aside>
       <div class="comp">
         <textarea id="ask" placeholder="Ask your Twins, or describe a new study" rows="2"></textarea>
         <div class="cbar"><button class="chip" aria-label="Attach"><svg class="i" viewBox="0 0 24 24"><path d="M15 7 8.5 13.5a2 2 0 0 0 2.8 2.8L18 9.6a4 4 0 0 0-5.7-5.7L5.7 10.5a6 6 0 0 0 8.5 8.5L20 13"/></svg></button><span class="chip"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.6 3-5.6 6-5.6s5.4 2 6 5.6M16 4.6a3.4 3.4 0 0 1 0 6.6M18 14.6c1.6.7 2.6 2.6 3 5.4"/></svg>NTO Runner Twins<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span><span class="sp"></span><span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5ZM3 13l9 5 9-5"/></svg>Corvara Launch<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span><button class="send" id="send" aria-label="Send"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
@@ -356,20 +369,19 @@ function convo(stage) {   // 0 empty · 1 q1 asked · 2 results · 3 q2 asked ·
 function toBottom() { const t = q('#thread'); t.scrollTop = t.scrollHeight; }
 function toEl(sel) { const t = q('#thread'), el = q(sel); t.scrollTop = el.offsetTop - 18; }
 function twin(open, idx = PICK) {
-  const t = q('#twin'); t.hidden = !open; DOTS.forEach(d => d.classList.remove('pick'));
-  if (!open) { t.dataset.shown = '0'; return; }
-  const w = twinOf(idx), d = DOTS[idx];
+  const t = q('#twin'); DOTS.forEach(d => d.classList.remove('pick'));
+  t.classList.toggle('open', open);
+  if (!open) { t.dataset.idx = ''; return; }
+  const w = twinOf(idx), tags = w.tags;
   q('#tw-av').textContent = w.ini; q('#tw-name').textContent = w.name; q('#tw-meta').textContent = `Twin · ${w.age} · ${w.city}`;
-  q('#tw-tags').innerHTML = w.tags.map(x => `<i>${x}</i>`).join('');
-  q('#tw-pick').innerHTML = w.k === 'n' ? 'Had <b>no preference</b>' : `Chose <b>${PICKNAME[w.k]}</b>`;
+  const pk = q('#tw-pick'); pk.className = 'tw-pick ' + w.k; pk.textContent = w.k === 'n' ? 'No preference' : 'Chose ' + PICKNAME[w.k];
   q('#tw-quote').textContent = `“${w.quote}”`;
-  if (t.dataset.idx !== String(idx) || t.dataset.shown !== '1') { t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; }
-  t.dataset.idx = idx; t.dataset.shown = '1';
-  const r = d.getBoundingClientRect(), c = q('.chat').getBoundingClientRect();
-  d.classList.add('pick');
-  t.style.left = Math.max(10, Math.min(r.left - c.left - 20, c.width - 320)) + 'px';
-  const above = r.top - c.top - t.offsetHeight - 14;
-  t.style.top = (above >= 10 ? above : r.bottom - c.top + 14) + 'px';
+  q('#tw-prof').innerHTML = [['Age', w.age], ['Location', w.city], ['Running', tags[0]], ['Goal', tags[1]], ['NTO Rewards', tags[2].startsWith('NTO') ? 'Member' : 'Not a member']].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  const cnt = { a: 183, b: 102, n: 15 }[w.k];
+  q('#tw-panel').textContent = `One of ${cnt} twins in the NTO Runner Twins panel who ${w.k === 'n' ? 'had no preference' : 'chose ' + (w.k === 'a' ? 'A' : 'B')}.`;
+  if (t.dataset.idx !== String(idx)) { const bd = q('.tw-body'); bd.classList.remove('swap'); void bd.offsetWidth; bd.classList.add('swap'); }
+  t.dataset.idx = idx; DOTS[idx].classList.add('pick');
+  if (STEP === 2) STEP = 3;            // opening any twin counts as the "click a dot" step
 }
 
 // ---------- typing (click the box, press any key; again to finish; → finishes too) ----------
@@ -435,7 +447,7 @@ const STEPS = [
   /* 0 */ { screen: 'chat', set: () => { twin(false); convo(0); q('#ask').value = ''; ready(); } },
   /* 1 */ { screen: 'chat', press: '#ask', set: () => { twin(false); convo(0); q('#ask').value = Q1; ready(); }, play: a => typeAsk(a) },
   /* 2 */ { screen: 'chat', press: '#send', set: () => { twin(false); convo(2); q('#ask').value = ''; ready(); toEl('#results'); }, play: a => askPanel(a) },
-  /* 3 */ { screen: 'chat', press: '#dot-pick', set: () => { convo(2); q('#ask').value = ''; ready(); toEl('#results'); requestAnimationFrame(() => twin(true)); }, play: async () => twin(true) },
+  /* 3 */ { screen: 'chat', press: '#dot-pick', set: () => { convo(2); q('#ask').value = ''; ready(); toEl('#results'); twin(true); }, play: async () => twin(true) },
   /* 4 */ { screen: 'chat', press: '#ask', set: () => { twin(false); convo(2); q('#ask').value = Q2; ready(); toBottom(); }, play: a => { twin(false); return typeAsk(a); } },
   /* 5 */ { screen: 'chat', press: '#send', set: () => { twin(false); convo(4); q('#ask').value = ''; ready(); toBottom(); }, play: a => askSubjects(a) },
   /* 6 */ { screen: 'chat', set: () => { twin(false); convo(4); toBottom(); } },
@@ -471,9 +483,9 @@ document.addEventListener('click', e => {
   if (e.target.closest('#send') && q('#ask').value.trim()) { const n = q('#ask').value === Q2 ? 5 : 2; if (n > STEP) playStep(n); return; }
   if (e.target.closest('#sug-offer') && STEP < 1) { playStep(1); return; }
   const d = e.target.closest('.dot.in'); if (d) { if (d.id === 'dot-pick' && STEP < 3) playStep(3); else twin(true, +d.dataset.i); return; }
-  const qt = e.target.closest('[data-twin]'); if (qt) { const i = +qt.dataset.twin; DOTS[i].scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => twin(true, i), 450); return; }
+  const qt = e.target.closest('[data-twin]'); if (qt) { twin(true, +qt.dataset.twin); return; }
   if (e.target.closest('#more-said')) return;
-  if (e.target.closest('#twin-x') || (!e.target.closest('#twin') && !q('#twin').hidden)) twin(false);
+  if (e.target.closest('#twin-x') || (!e.target.closest('#twin') && q('#twin').classList.contains('open') && !e.target.closest('.comp'))) twin(false);
 });
 
 let mx = null, my0 = null;
@@ -495,8 +507,7 @@ let fromHistory = false;
 function syncUrl() { if (fromHistory) return; const want = STEPS[STEP].screen === 'details' ? '#details' : ''; if ((location.hash || '') !== want) history.pushState(null, '', want || location.pathname + location.search); }
 function applyUrl() { fromHistory = true; setStep(location.hash === '#details' ? 6 : 0); fromHistory = false; }
 addEventListener('popstate', applyUrl);
-addEventListener('resize', () => { if (!q('#twin').hidden) twin(true, +q('#twin').dataset.idx); });
-q('#thread').addEventListener('scroll', () => { if (!q('#twin').hidden) twin(true, +q('#twin').dataset.idx); });
+
 document.body.classList.add('no-anim'); applyUrl();
 requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('no-anim')));
 
