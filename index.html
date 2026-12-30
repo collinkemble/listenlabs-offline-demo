@@ -136,13 +136,15 @@
   .tw-why{margin:0;padding:0;list-style:none;counter-reset:w}
   .tw-why li{counter-increment:w;position:relative;padding:0 0 12px 30px;font-size:14px;line-height:1.55;color:#333}
   .tw-why li:before{content:counter(w);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#eef0ff;color:var(--blue);font-size:11.5px;font-weight:600;display:grid;place-items:center}
-  .ev{display:flex;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:#fcfcfd}
-  .ev .ei{width:28px;height:28px;border-radius:6px;background:#f0f1ff;display:grid;place-items:center;flex:none}
-  .ev .ei svg{width:15px;height:15px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .ev b{display:block;font-size:13.5px;font-weight:500}
-  .ev span{display:block;font-size:13px;color:#555;margin-top:2px}
-  .ev em{display:block;font-style:normal;font-size:11.5px;color:#999;margin-top:4px}
-  .tw-src{font-size:12px!important;color:#999!important;margin-top:6px!important}
+  .ev{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:8px;background:#fcfcfd}
+  .ev-h{display:flex;align-items:center;gap:8px;font-size:12px;color:#888}
+  .ev-h svg{width:13px;height:13px;fill:none;stroke:#8b90ef;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .ev-h b{color:#444;font-weight:500}
+  .ev-h .ts{margin-left:auto;font-variant-numeric:tabular-nums;background:#f2f2f4;border-radius:4px;padding:1px 6px;color:#666}
+  .ev q{display:block;margin-top:8px;font-size:14px;line-height:1.55;color:#222;quotes:"“" "”"}
+  .ev q mark{background:#e3e5ff;color:#1b22d1;border-radius:3px;padding:0 2px}
+  .ev .sup{display:inline-block;margin-top:9px;font-size:11.5px;color:#5a60d8;background:#eef0fd;border-radius:3px;padding:2px 7px}
+  .tw-src{font-size:12.5px!important;color:#888!important;margin:0 0 10px!important}
   /* composer */
   .comp{flex:none;width:min(820px,calc(100% - 48px));margin:0 auto 14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;box-shadow:0 -12px 24px rgba(251,251,251,.9)}
   .comp textarea{width:100%;border:0;outline:0;resize:none;font:inherit;font-size:15px;color:var(--ink);background:transparent;height:46px;line-height:1.5}
@@ -255,7 +257,7 @@
             <div class="why">
               <div class="theme"><small>44% of twins</small><b>A discount lowers the risk of a new shoe</b><p>“New shoes are a gamble until you’ve put real miles on them. 15% off makes trying Corvara an easy yes.”</p></div>
               <div class="theme"><small>23% of twins</small><b>Points feel far away</b><p>“Double points sound nice, but I won’t see that value until my next pair.”</p></div>
-              <div class="theme"><small>34% of twins</small><b>Members love the Run Club extras</b><p>“I’m already in NTO Rewards. Free socks and double points feel like a thank-you.”</p></div>
+              <div class="theme"><small>34% of twins</small><b>Loyalty users like the extras</b><p>“I use loyalty points everywhere. Free socks and double points feel like real value.”</p></div>
             </div>
             <div class="said"><h4>What twins said</h4><div id="said"></div><button class="more" id="more-said">Show more responses</button></div>
           </div>
@@ -277,14 +279,14 @@
           <div class="tw-h"><span class="av big" id="tw-av">JR</span><div><b id="tw-name">Jordan R.</b><span id="tw-meta"></span></div></div>
           <div class="tw-sec"><small>Answer</small><div class="tw-pick" id="tw-pick"></div><p id="tw-quote"></p></div>
           <div class="tw-sec"><small>Reasoning</small><ol class="tw-why" id="tw-why"></ol></div>
-          <div class="tw-sec"><small>Evidence</small><div id="tw-ev"></div><p class="tw-src">Twin built from NTO first-party data: orders, loyalty, email engagement and past survey answers.</p></div>
+          <div class="tw-sec"><small>Evidence</small><p class="tw-src">From this twin’s source interviews</p><div id="tw-ev"></div></div>
           <div class="tw-sec"><small>Profile</small><dl id="tw-prof"></dl></div>
           <div class="tw-sec"><small>Panel</small><p class="tw-panel" id="tw-panel"></p></div>
         </div>
       </aside>
       <div class="comp">
         <textarea id="ask" placeholder="Ask your Twins, or describe a new study" rows="2"></textarea>
-        <div class="cbar"><button class="chip" aria-label="Attach"><svg class="i" viewBox="0 0 24 24"><path d="M15 7 8.5 13.5a2 2 0 0 0 2.8 2.8L18 9.6a4 4 0 0 0-5.7-5.7L5.7 10.5a6 6 0 0 0 8.5 8.5L20 13"/></svg></button><span class="chip"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.6 3-5.6 6-5.6s5.4 2 6 5.6M16 4.6a3.4 3.4 0 0 1 0 6.6M18 14.6c1.6.7 2.6 2.6 3 5.4"/></svg>NTO Runner Twins<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span><span class="sp"></span><span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5ZM3 13l9 5 9-5"/></svg>Corvara Launch<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span><button class="send" id="send" aria-label="Send"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
+        <div class="cbar"><button class="chip" aria-label="Attach"><svg class="i" viewBox="0 0 24 24"><path d="M15 7 8.5 13.5a2 2 0 0 0 2.8 2.8L18 9.6a4 4 0 0 0-5.7-5.7L5.7 10.5a6 6 0 0 0 8.5 8.5L20 13"/></svg></button><span class="chip"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.6 3-5.6 6-5.6s5.4 2 6 5.6M16 4.6a3.4 3.4 0 0 1 0 6.6M18 14.6c1.6.7 2.6 2.6 3 5.4"/></svg>US Runner Twins<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span><span class="sp"></span><span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5ZM3 13l9 5 9-5"/></svg>Corvara Launch<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span><button class="send" id="send" aria-label="Send"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
       </div>
     </div>
   </section>
@@ -333,35 +335,46 @@ const DOTS = [];
 const FIRST = ['Jordan','Maya','Chris','Priya','Sam','Elena','Marcus','Aiko','Diego','Hannah','Leo','Zoe','Andre','Nina','Tyler','Grace','Omar','Lucia','Ben','Keisha','Ravi','Sofia','Jake','Mei','Noah','Ava','Isaac','Layla','Caleb','Tessa'];
 const CITY = ['Portland, OR','Denver, CO','Austin, TX','Seattle, WA','Boston, MA','Chicago, IL','San Diego, CA','Minneapolis, MN','Atlanta, GA','Salt Lake City, UT','Raleigh, NC','Phoenix, AZ','Brooklyn, NY','Boulder, CO','Nashville, TN'];
 const FREQ = ['Runs 2× a week','Runs 3× a week','Runs 4× a week','Runs 5× a week','Runs most days'];
+const LOY = ['Uses loyalty programs often','Rarely uses loyalty points'];
+const BUDGET = ['$90–120 per pair','$120–150 per pair','$150+ per pair'];
 const GOAL = ['Training for a marathon','Training for a half marathon','Weekend 10K runner','Trail and road runner','Running for fitness','New to running','Run club regular','Treadmill + road runner'];
 const SAY = {
-  a: ['A real discount in launch week is what gets me to try a new shoe.','Running shoes aren’t cheap. 15% off makes trying Corvara an easy first step.','I’d rather save now than wait for points I’ll forget about.','If it’s 15% off the week it drops, I’m buying a pair on day one.','Discounts are simple. Points and freebies always come with fine print.','I’m not a Rewards member, so the discount is the only offer that helps me.','New shoes are a gamble until you’ve put miles on them. A discount lowers the risk.','15% off on a $140 shoe is real money. Socks I already have.','I’d tell my run club about 15% off. Nobody gets excited about points.','Launch-week pricing makes it feel like I’m getting in early on something new.'],
-  b: ['I buy two pairs a year, so double points add up fast for me.','Free Run Club socks are a nice touch, I always need more.','As a Rewards member, the points feel like a thank-you for sticking with NTO.','I’d buy Corvara anyway, so I want the extra points for my next pair.','Socks plus points feels like more value than a one-time discount.','Double points get me closer to my next reward. That’s worth more to me.'],
+  a: ['A real discount in launch week is what gets me to try a new shoe.','Running shoes aren’t cheap. 15% off makes trying Corvara an easy first step.','I’d rather save now than wait for points I’ll forget about.','If it’s 15% off the week it drops, I’m buying a pair on day one.','Discounts are simple. Points and freebies always come with fine print.','I don’t really do loyalty programs, so the discount is the only offer that helps me.','New shoes are a gamble until you’ve put miles on them. A discount lowers the risk.','15% off on a $140 shoe is real money. Socks I already have.','I’d tell my run club about 15% off. Nobody gets excited about points.','Launch-week pricing makes it feel like I’m getting in early on something new.'],
+  b: ['I buy two pairs a year, so double points add up fast for me.','Free Run Club socks are a nice touch, I always need more.','I use store loyalty points all the time, so double points feel like real value.','I’d buy Corvara anyway, so I want the extra points for my next pair.','Socks plus points feels like more value than a one-time discount.','Double points get me closer to my next reward. That’s worth more to me.'],
   n: ['Either is fine. I’ll buy whichever shoe fits best.','Neither offer would change my decision. Fit and feel come first.','I need to try them on first. The offer won’t matter much to me.']
 };
-const EVI = { bag: '<path d="M5 8h14l-1 12H6Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>', tag: '<path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="8.5" r="1.3"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/>', chat: '<path d="M4 5h16v11H9l-5 4Z"/>' };
-const PROD = ['road trainers', 'trail runners', 'racing flats', 'stability shoes'];
+const MIC = '<path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>';
+const EVQ = {
+  a: [['Running Shoe Habits', 'Mar 2026', '08:14', 'When it’s a brand I haven’t run in before, <mark>the price has to make it worth the gamble</mark>. I’ll usually wait for a sale.', 'Price-sensitive on unfamiliar brands'],
+      ['Loyalty & Rewards', 'Jan 2026', '03:52', 'Honestly, <mark>I forget about points</mark>. I’ve had them expire on me twice.', 'Places little value on points'],
+      ['Fitness Purchases Diary', 'Nov 2025', 'Day 4', 'Bought my last pair because <mark>they were 20% off</mark> at the running store. I wasn’t even planning to.', 'Discounts trigger purchases'],
+      ['Running Shoe Habits', 'Mar 2026', '15:30', '<mark>I replace shoes every 400 miles or so</mark>, a few times a year. That adds up fast.', 'Buys often, feels the cost'],
+      ['Shopping New Brands', 'Feb 2026', '06:41', 'A new brand has to <mark>give me a reason to switch right now</mark>, not later.', 'Wants immediate value']],
+  b: [['Loyalty & Rewards', 'Jan 2026', '06:05', '<mark>I’m in four or five loyalty programs</mark> and I actually cash in the points.', 'Active loyalty user'],
+      ['Running Shoe Habits', 'Mar 2026', '11:47', 'Good running socks are like $18 a pair now. <mark>Free socks is real value to me.</mark>', 'Values practical extras'],
+      ['Fitness Purchases Diary', 'Nov 2025', 'Day 2', '<mark>I stick with stores that reward me</mark> for coming back.', 'Motivated by ongoing rewards'],
+      ['Shopping New Brands', 'Feb 2026', '09:18', 'If I’m going to try a new store, <mark>I want to feel like they’re investing in me</mark>.', 'Responds to relationship offers']],
+  n: [['Running Shoe Habits', 'Mar 2026', '05:20', '<mark>Fit is everything.</mark> I don’t care what the deal is if the shoe hurts.', 'Fit outweighs promotions'],
+      ['Running Shoe Habits', 'Mar 2026', '09:02', 'I always <mark>try a new model on in the store</mark> before I buy it.', 'Tries before buying'],
+      ['Shopping New Brands', 'Feb 2026', '04:33', 'I’d <mark>ask my running group first</mark> before trying a brand I don’t know.', 'Relies on peer advice']]
+};
 function reasoning(w, h) {
-  const pairs = 1 + h(11) % 3, member = w.tags[2].startsWith('NTO');
+  const freq = w.tags[0].toLowerCase(), goal = w.tags[1].toLowerCase();
   if (w.k === 'a') return [
-    'Compared both offers on a $140 shoe: 15% saves about $21 at checkout, today.',
-    member ? `Double points only pay off on a future purchase, and they buy about ${pairs} pair${pairs > 1 ? 's' : ''} of running shoes a year.` : 'Isn’t an NTO Rewards member, so double points add no value right now.',
-    'A new shoe is a risk until it has miles on it, so an upfront discount makes the first purchase easier.'];
+    'Hasn’t heard of NTO or Corvara, so treats it as an unproven shoe from an unfamiliar brand.',
+    `Their interviews show they wait for a discount before trying a new running brand, and they ${freq.replace('runs', 'run')}.`,
+    w.tags[2] === LOY[1] ? 'Rarely redeems loyalty points, so double points from a store they don’t shop at carry little value.' : 'Uses loyalty programs, but points at a new store feel too far off to matter for a first purchase.',
+    'Picks the immediate 15% saving as the lower-risk way to try it.'];
   if (w.k === 'b') return [
-    member ? 'As an NTO Rewards member, double points move them closer to their next reward.' : 'Would join NTO Rewards to get double points on a launch purchase.',
-    `Buys running gear ${pairs + 1}× a year, so points add up across purchases.`,
-    'Sees the free Run Club socks as a practical extra they’d buy anyway.'];
-  return ['Fit and feel decide the purchase; neither offer changes their decision.', 'Plans to try Corvara on in store before buying.', 'Waits for feedback from their run club before switching shoes.'];
+    'Doesn’t know the brand, but is open to a new store that rewards repeat visits.',
+    'Their interviews show they actively collect and redeem loyalty points.',
+    `Sees free running socks as practical value for someone ${goal.startsWith('training') ? goal.replace('training', 'training') : 'who runs regularly'}.`,
+    'Picks the socks + double points offer as the better long-term deal.'];
+  return ['Doesn’t know the brand and wants to feel the shoe before deciding.', 'Their interviews show fit and comfort outweigh any promotion.', 'Neither offer would change whether they buy.'];
 }
 function evidence(w, h) {
-  const pairs = 1 + h(11) % 3, months = 2 + h(12) % 10, member = w.tags[2].startsWith('NTO');
-  const promo = { a: `Redeemed ${2 + h(13) % 2} of 4 percent-off codes in 2026`, b: `Redeemed points on ${1 + h(13) % 2} of their last 3 orders`, n: 'Rarely uses promo codes or points' }[w.k];
-  return [
-    [EVI.bag, 'Running shoe purchases', `${pairs * 2} pairs in the last 24 months · last was ${PROD[h(14) % PROD.length]}, ${months} months ago`, 'NTO order history'],
-    [EVI.tag, 'Promotion response', promo, 'NTO order history'],
-    [EVI.mail, 'Email engagement', `Opens ${40 + h(15) % 45}% of NTO emails; clicks running content most`, 'Marketing Cloud engagement'],
-    [EVI.star, 'NTO Rewards', member ? `Member since ${2019 + h(16) % 6} · ${(800 + h(17) % 2400).toLocaleString('en-US')} points` : 'Not enrolled', 'Loyalty Management'],
-  ];
+  const pool = EVQ[w.k], start = h(10) % pool.length, n = w.k === 'n' ? 2 : 3;
+  return Array.from({ length: n }, (_, j) => pool[(start + j) % pool.length]);
 }
 const PICKNAME = { a: 'A: 15% off launch week', b: 'B: Free socks + double points', n: 'No preference' };
 function twinData(i) {
@@ -369,12 +382,12 @@ function twinData(i) {
   const first = FIRST[h(1) % FIRST.length], last = String.fromCharCode(65 + h(2) % 26);
   const member = k === 'b' ? h(3) % 10 < 9 : h(3) % 10 < 4;
   return { k, name: `${first} ${last}.`, ini: first[0] + last, age: 22 + h(4) % 33, city: CITY[h(5) % CITY.length],
-    tags: [FREQ[h(6) % FREQ.length], GOAL[h(7) % GOAL.length], member ? 'NTO Rewards member' : 'Not a Rewards member'],
+    tags: [FREQ[h(6) % FREQ.length], GOAL[h(7) % GOAL.length], member ? LOY[0] : LOY[1], BUDGET[h(9) % BUDGET.length]],
     quote: SAY[k][h(8) % SAY[k].length] };
 }
 const PICK = DOTS.findIndex((d, i) => i > 100 && d.dataset.k === 'a');   // the twin we open in the demo
 DOTS[PICK].id = 'dot-pick';
-const JORDAN = { k: 'a', name: 'Jordan R.', ini: 'JR', age: 34, city: 'Portland, OR', tags: ['Runs 4× a week','Training for a marathon','NTO Rewards member'], quote: 'I go through two pairs a year, so I’m picky about trying something new. A real discount in launch week gets me in the store to try Corvara on.' };
+const JORDAN = { k: 'a', name: 'Jordan R.', ini: 'JR', age: 34, city: 'Portland, OR', tags: ['Runs 4× a week','Training for a marathon','Rarely uses loyalty points','$120–150 per pair'], quote: 'I’ve never heard of Corvara, so it’s a gamble. I go through two pairs a year and I’m picky. A real discount in launch week would get me to try it.' };
 const twinOf = i => i === PICK ? JORDAN : twinData(i);
 // quotes under the results: a few A and B twins
 { const pickA = DOTS.map((d, i) => i).filter(i => DOTS[i].dataset.k === 'a' && i !== PICK);
@@ -413,13 +426,13 @@ function twin(open, idx = PICK) {
   const pk = q('#tw-pick'); pk.className = 'tw-pick ' + w.k; pk.textContent = w.k === 'n' ? 'No preference' : 'Chose ' + PICKNAME[w.k];
   q('#tw-quote').textContent = `“${w.quote}”`;
   const hh = n => (idx * 2654435761 + n * 40503) % 4294967296;
-  const why = idx === PICK ? ['Compared both offers on a $140 shoe: 15% saves about $21 at checkout, today.', 'Goes through two pairs a year, so double points would only pay off on the next pair.', 'Training for a spring marathon and wants to try Corvara before committing, so the discount lowers the risk.'] : reasoning(w, hh);
+  const why = idx === PICK ? ['Hasn’t heard of NTO or Corvara, so treats it as an unproven shoe from an unfamiliar brand.', 'Their interviews show they replace shoes about twice a year and wait for a deal before trying a new brand.', 'Rarely redeems loyalty points, so double points from a store they don’t shop at carry little value.', 'Picks the immediate 15% saving as the lower-risk way to try Corvara before marathon training.'] : reasoning(w, hh);
   q('#tw-why').innerHTML = why.map(x => `<li>${x}</li>`).join('');
-  const ev = idx === PICK ? [[EVI.bag, 'Running shoe purchases', '4 pairs in the last 24 months · last was road trainers, 5 months ago', 'NTO order history'], [EVI.tag, 'Promotion response', 'Redeemed 3 of 4 percent-off codes in 2026', 'NTO order history'], [EVI.mail, 'Email engagement', 'Opens 71% of NTO emails; clicked “marathon training” content 6 times', 'Marketing Cloud engagement'], [EVI.star, 'NTO Rewards', 'Member since 2021 · 1,840 points', 'Loyalty Management'], [EVI.chat, 'Past survey', '“Fit and price decide which shoe I try next” (Spring 2026 runner survey)', 'Listen Labs study']] : evidence(w, hh);
-  q('#tw-ev').innerHTML = ev.map(([ic, b, v, src]) => `<div class="ev"><span class="ei"><svg viewBox="0 0 24 24">${ic}</svg></span><div><b>${b}</b><span>${v}</span><em>${src}</em></div></div>`).join('');
-  q('#tw-prof').innerHTML = [['Age', w.age], ['Location', w.city], ['Running', tags[0]], ['Goal', tags[1]], ['NTO Rewards', tags[2].startsWith('NTO') ? 'Member' : 'Not a member']].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  const ev = idx === PICK ? [EVQ.a[0], EVQ.a[1], ['Running Shoe Habits', 'Mar 2026', '17:05', 'I’m training for a spring marathon, so <mark>I won’t switch shoes mid-block unless I’ve tested them</mark> early.', 'Tests new shoes before committing']] : evidence(w, hh);
+  q('#tw-ev').innerHTML = ev.map(([study, date, ts, text, sup]) => `<div class="ev"><div class="ev-h"><svg viewBox="0 0 24 24">${MIC}</svg><b>${study}</b>· ${date}<span class="ts">${ts}</span></div><q>${text}</q><span class="sup">Supports: ${sup}</span></div>`).join('');
+  q('#tw-prof').innerHTML = [['Age', w.age], ['Location', w.city], ['Running', tags[0]], ['Goal', tags[1]], ['Shoe budget', tags[3]], ['Loyalty', tags[2]], ['Knows NTO', 'No']].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
   const cnt = { a: 183, b: 102, n: 15 }[w.k];
-  q('#tw-panel').textContent = `One of ${cnt} twins in the NTO Runner Twins panel who ${w.k === 'n' ? 'had no preference' : 'chose ' + (w.k === 'a' ? 'A' : 'B')}.`;
+  q('#tw-panel').textContent = `One of ${cnt} twins in the US Runner Twins panel who ${w.k === 'n' ? 'had no preference' : 'chose ' + (w.k === 'a' ? 'A' : 'B')}. Twins are built from real runners’ research interviews; none are NTO customers.`;
   if (t.dataset.idx !== String(idx)) { const bd = q('.tw-body'); bd.scrollTop = 0; bd.classList.remove('swap'); void bd.offsetWidth; bd.classList.add('swap'); }
   t.dataset.idx = idx; DOTS[idx].classList.add('pick');
   if (STEP === 2) STEP = 3;            // opening any twin counts as the "click a dot" step
