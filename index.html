@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corvara Launch Offer Study · Listen Labs</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 3h8v8h-8z'/%3E%3Cpath d='M3 11a10 10 0 0 0 10 10V11Z'/%3E%3C/svg%3E">
+<style>
+  :root{--ink:#141414;--ink2:#555;--muted:#8a8a8a;--line:#e6e6e6;--line2:#d9d9d9;--bg:#f4f4f4;--blue:#1b22d1;--blue2:#8b90ef;--lav:#e8e9ff}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;height:100%}
+  body{font-family:Inter,"SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px;overflow:hidden;-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+  /* ---------- top bar + tabs ---------- */
+  .top{position:fixed;left:0;right:0;top:0;height:52px;display:flex;align-items:center;gap:14px;padding:0 10px 0 18px}
+  .mark{width:20px;height:20px;cursor:pointer}
+  .study{display:flex;align-items:center;gap:10px;margin-left:10px;font-size:15px}
+  .study .i{color:#777}
+  .top .sp{flex:1}
+  .btn{display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 12px;border-radius:7px;font-size:15px;border:1px solid var(--line2);background:#fafafa}
+  .btn.dark{background:#141414;color:#fff;border-color:#141414}
+  .btn.dark .i{color:#fff}
+  .tabs{position:fixed;left:10px;top:60px;display:flex;gap:4px}
+  .tabs button{height:36px;padding:0 12px;border-radius:7px;font-size:15px;color:#666;border:1px solid transparent;transition:background .15s,color .15s}
+  .tabs button:hover{color:var(--ink)}
+  .tabs button.on{background:#fff;border-color:var(--line2);color:var(--ink)}
+  .panel{position:fixed;left:10px;right:10px;top:106px;bottom:10px;background:#fbfbfb;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .ptools{flex:none;display:flex;justify-content:space-between;align-items:center;padding:8px 8px 0}
+  .ptools .btn{height:34px;font-size:15px;background:#fff;color:#444}
+  .ptools .r{display:flex;gap:6px}
+  .screen{flex:1;min-height:0;position:relative}
+  .screen[hidden]{display:none}
+  @keyframes scrIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .screen.enter{animation:scrIn .35s cubic-bezier(.2,.7,.2,1) both}
+
+  /* ---------- Chat with Twins ---------- */
+  .chat{position:absolute;inset:0;display:flex;flex-direction:column}
+  .thread{flex:1;min-height:0;overflow:auto;scroll-behavior:smooth}
+  .col{width:min(820px,calc(100% - 48px));margin:0 auto;padding:26px 0 30px}
+  .hello{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:100%;padding-bottom:40px}
+  .ll{display:flex;gap:0;margin-bottom:22px}
+  .ll i{width:44px;height:44px;border-radius:50%;background:var(--blue)}
+  .ll i+i{background:#fff;border:6px solid var(--blue);margin-left:-6px}
+  .hello h1{margin:0;font-size:34px;font-weight:500;letter-spacing:-.015em;color:#1f27c9}
+  .hello p{margin:10px 0 0;font-size:21px;color:#6f72d8}
+  .sugs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:120px;width:min(760px,100%)}
+  .sug{display:flex;gap:12px;text-align:left;padding:14px 16px;border-radius:8px;background:#f1f1f1;border:1px solid #ececec;transition:background .15s,border-color .15s}
+  .sug:hover{background:#ebebec;border-color:#e0e0e0}
+  .sug .i{width:14px;height:14px;color:#888;margin-top:3px}
+  .sug b{display:block;font-size:13.5px;font-weight:500}
+  .sug span{display:block;margin-top:4px;font-size:13px;color:#8a8a8a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+  .msg{margin-left:auto;width:max-content;max-width:78%;background:#efeff1;border-radius:14px;padding:16px 20px;font-size:15.5px;line-height:1.55;margin-bottom:22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:22px}
+  .asked small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+  .asked small svg{width:11px;height:11px;fill:#8b90ef}
+  .asked h3{margin:8px 0 12px;font-size:16.5px;font-weight:500}
+  .opt{display:flex;align-items:center;gap:12px;font-size:14.5px;margin-top:9px}
+  .opt b{width:20px;height:20px;border-radius:4px;background:var(--lav);color:var(--blue);font-size:11.5px;display:grid;place-items:center;flex:none}
+  .run{display:flex;align-items:center;gap:10px;font-size:14px;color:#555;margin:2px 0 22px}
+  .ring{width:15px;height:15px;border-radius:50%;border:2px solid #dfe0fb;border-top-color:var(--blue);animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .res-h{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .res-h h3{margin:0;font-size:17px;font-weight:500}
+  .fit{font-size:12.5px;color:#1e7b3a;background:#e3f5e7;border-radius:4px;padding:4px 9px}
+  .fit b{font-weight:600}
+  .lead{margin:12px 0 18px;font-size:14.5px;color:#555}
+  .lead mark{background:var(--lav);color:var(--blue);font-weight:500;padding:3px 7px;border-radius:4px;margin-right:8px}
+  .dots{display:grid;grid-template-columns:repeat(30,1fr);gap:6px 0;justify-items:center}
+  .dot{width:11px;height:11px;border-radius:50%;background:#e9e9ef;transform:scale(.5);transition:transform .3s,background .3s;cursor:pointer;position:relative}
+  .dot.a{background:var(--blue)}.dot.b{background:var(--blue2)}.dot.n{background:#fff;box-shadow:inset 0 0 0 1.2px #c9c9d4}
+  .dot.in{transform:none}
+  .dot:hover{transform:scale(1.35)}
+  .dot.pick{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--blue)}
+  .legend{display:flex;align-items:center;gap:16px;margin-top:14px;font-size:12.5px;color:#666;white-space:nowrap}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .legend .sp{flex:1}
+  .tbl{margin-top:16px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .tr{display:grid;grid-template-columns:1fr 80px 170px;align-items:center;height:42px;padding:0 14px;font-size:14px;border-top:1px solid var(--line)}
+  .tr:first-child{border-top:0;height:34px;font-size:12.5px;color:#777;background:#fafafa}
+  .tr.win{background:#eef0ff}
+  .tr .bar{display:flex;align-items:center;gap:12px;font-weight:600}
+  .tr .bar i{display:block;height:5px;border-radius:3px;background:var(--blue);width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .theme{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fcfcfd}
+  .theme small{font-size:12px;color:var(--blue);font-weight:600}
+  .theme b{display:block;margin-top:4px;font-size:14px;font-weight:500}
+  .theme p{margin:8px 0 0;font-size:13px;line-height:1.5;color:#555;font-style:italic}
+  .fade{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+  .fade.on{opacity:1;transform:none}
+  .subj .row{display:grid;grid-template-columns:24px 1fr 150px;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+  .subj .row:first-of-type{border-top:0}
+  .subj .row b{width:22px;height:22px;border-radius:50%;background:var(--lav);color:var(--blue);font-size:12px;display:grid;place-items:center}
+  .subj .row .bar{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13.5px}
+  .subj .row .bar i{display:block;height:5px;border-radius:3px;background:var(--blue);width:0;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+  .subj .note{margin-top:12px;font-size:13px;color:#666}
+  /* twin profile popover */
+  .twin{position:absolute;z-index:5;width:300px;background:#fff;border:1px solid var(--line2);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.14);padding:16px 18px;animation:pop .22s cubic-bezier(.2,.7,.2,1)}
+  .twin[hidden]{display:none}
+  @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+  .tw-h{display:flex;align-items:center;gap:12px}
+  .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#8b90ef,#1b22d1);color:#fff;display:grid;place-items:center;font-weight:600}
+  .tw-h b{display:block;font-size:15px;font-weight:600}
+  .tw-h span{font-size:12.5px;color:#777}
+  .tw-x{margin-left:auto;color:#999}
+  .tw-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .tw-tags i{font-style:normal;font-size:12px;background:#f2f2f4;border-radius:4px;padding:3px 8px;color:#444}
+  .tw-pick{margin-top:12px;font-size:13px}
+  .tw-pick b{color:var(--blue)}
+  .twin p{margin:10px 0 0;font-size:13.5px;line-height:1.55;color:#333;font-style:italic}
+  /* composer */
+  .comp{flex:none;width:min(820px,calc(100% - 48px));margin:0 auto 14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;box-shadow:0 -12px 24px rgba(251,251,251,.9)}
+  .comp textarea{width:100%;border:0;outline:0;resize:none;font:inherit;font-size:15px;color:var(--ink);background:transparent;height:46px;line-height:1.5}
+  .comp textarea::placeholder{color:#8a8a8a}
+  .comp:focus-within{border-color:#c5c7f5;box-shadow:0 0 0 3px rgba(27,34,209,.08)}
+  .cbar{display:flex;align-items:center;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:7px;background:#fafafa;font-size:14px;color:#333}
+  .chip .i{width:14px;height:14px;color:#666}
+  .cbar .sp{flex:1}
+  .send{width:32px;height:32px;border-radius:7px;border:1px solid var(--line);background:#fafafa;display:grid;place-items:center;color:#999;transition:background .2s,color .2s}
+  .send.ready{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  /* ---------- Details ---------- */
+  .det{position:absolute;inset:0;overflow:auto}
+  .dcol{width:min(1068px,calc(100% - 120px));margin:0 auto;padding:30px 0 60px}
+  .uptd{display:inline-block;font-size:12px;color:#1e7b3a;background:#e3f5e7;border-radius:4px;padding:3px 6px}
+  .dcol h1{margin:10px 0 8px;font-size:32px;font-weight:400;letter-spacing:-.01em}
+  .counts{font-size:13.5px;color:#555}
+  .counts span+span{border-left:1px solid #ccc;margin-left:8px;padding-left:8px;color:#777}
+  .sec{margin-top:36px;position:relative}
+  .sec h2{margin:0;font-size:18px;font-weight:400;display:flex;align-items:center}
+  .sec h2 .car{position:absolute;left:-38px;width:14px;height:14px;color:#666}
+  .sec .sub{margin:8px 0 0;font-size:15px;color:#666}
+  .gen{position:absolute;right:0;top:12px;display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 8px;border:1px solid var(--line2);border-radius:6px;font-size:14px;color:#555;background:#f7f7f7}
+  .decks{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:18px}
+  .deck{background:#fff;border:1px solid var(--line2);border-radius:8px;padding:12px 12px}
+  .deck .tags{display:flex;gap:6px;align-items:center}
+  .deck .tags i{font-style:normal;font-size:11.5px;color:#666;background:#f2f2f2;border-radius:3px;padding:2px 5px}
+  .deck .tags .sp{flex:1}
+  .deck h4{margin:16px 0 6px;font-size:15.5px;font-weight:400}
+  .deck p{margin:0;font-size:13.5px;color:#666}
+  .deck p b{color:#222;font-weight:500}
+  .deck button{display:block;width:100%;height:26px;margin-top:16px;border:1px solid var(--line2);border-radius:5px;background:#f4f4f4;font-size:13px}
+  .deck button:hover{background:#ececec}
+  .hr{height:1px;background:var(--line2);margin-top:30px}
+  .tog{display:flex;align-items:center;gap:10px;position:absolute;right:0;top:0;font-size:11.5px;color:#555}
+  .tog span{width:32px;height:18px;border-radius:9px;background:#1b22d1;position:relative}
+  .tog span:after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+  .scr{display:grid;grid-template-columns:252px 1fr;gap:18px;margin-top:20px}
+  .qcard{background:#f1f1f1;border:1px solid var(--line2);border-radius:9px;padding:16px 18px;height:max-content}
+  .qcard .qh{display:flex;justify-content:space-between;font-size:14.5px}
+  .qcard .qh span{color:#666}
+  .qcard p{margin:22px 0 0;font-size:15px}
+  .qres{background:#fff;border:1px solid var(--line2);border-radius:9px;overflow:hidden}
+  .qres-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#f1f1f1;border-bottom:1px solid var(--line2);font-size:15.5px}
+  .qres-h .btn{height:26px;font-size:13.5px;padding:0 6px;background:#fff}
+  .qrow{padding:12px 16px 6px}
+  .qrow .l{display:flex;justify-content:space-between;font-size:13.5px;color:#444}
+  .qrow .t{height:6px;background:#eee;border-radius:3px;margin-top:10px}
+  .qrow .t i{display:block;height:100%;background:#141414;border-radius:3px}
+
+  /* ---------- walkthrough ---------- */
+  .kb-press{box-shadow:0 0 0 3px rgba(27,34,209,.35)!important;transition:box-shadow .12s}
+  body.kb-mode > *{pointer-events:none!important}
+  body.no-anim *,body.no-anim *:before,body.no-anim *:after{transition:none!important;animation:none!important}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <svg class="mark" viewBox="0 0 24 24" data-go-step="0" aria-label="Listen Labs"><path d="M12.5 2.5h9v9h-9z" fill="#141414"/><path d="M2.5 11.5A10 10 0 0 0 12.5 21.5v-10Z" fill="#141414"/><path d="M6 6.5 9 3.5l3 3-3 3Z" fill="#141414"/></svg>
+  <div class="study"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4"/></svg>Corvara Launch Offer Study<svg class="i" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></svg></div>
+  <span class="sp"></span>
+  <button class="btn">Invite<svg class="i" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 20c1-4 3.7-6 7-6s6 2 7 6M19 8v6M16 11h6"/></svg></button>
+  <button class="btn dark">Edit<svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="M14 4h6v6" opacity="0"/><rect x="3" y="3" width="18" height="18" rx="3" opacity=".0"/></svg></button>
+</header>
+
+<nav class="tabs">
+  <button>Recruit</button><button>Responses</button><button>Report</button><button data-tab="details" data-go-step="7">Details</button><button class="on" data-tab="chat" data-go-step="0">Chat</button><button>Clips</button>
+</nav>
+
+<main class="panel">
+  <div class="ptools" id="ptools">
+    <button class="btn" id="tool-l"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.5M4 12h.5M4 18h.5"/></svg><span id="tool-name">Twins</span><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="r"><button class="btn"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>View &amp; Filter</button><button class="btn"><svg class="i" viewBox="0 0 24 24"><circle cx="7" cy="8" r="2.5"/><circle cx="17" cy="16" r="2.5"/><path d="M10 8h10M4 16h10"/></svg>Segments</button></div>
+  </div>
+
+  <!-- ================= CHAT WITH TWINS ================= -->
+  <section class="screen" data-screen="chat">
+    <div class="chat">
+      <div class="thread" id="thread">
+        <div class="hello" id="hello">
+          <div class="ll"><i></i><i></i></div>
+          <h1>What can I help you discover?</h1>
+          <p>Ask your Twins</p>
+          <div class="sugs">
+            <button class="sug" id="sug-offer"><svg class="i" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><div><b>Test a launch offer for runners</b><span>Which offer would get them to try Corvara?</span></div></button>
+            <button class="sug"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><div><b>Name the Corvara colorway</b><span>We are naming the coral launch colorway</span></div></button>
+            <button class="sug"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16Z"/></svg><div><b>Draft launch email subject lines</b><span>Write three subject lines for the launch</span></div></button>
+          </div>
+        </div>
+        <div class="col" id="convo" hidden>
+          <div class="msg fade" id="q1"></div>
+          <div class="run fade" id="run1"><span class="ring"></span><span id="run1-t">Asking 300 runner twins…</span></div>
+          <div class="card asked fade" id="asked">
+            <small><svg viewBox="0 0 24 24"><path d="M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6Z"/></svg>What the panel was asked</small>
+            <h3>Which launch offer is more appealing?</h3>
+            <div class="opt"><b>A</b>15% off the new Corvara running shoes during launch week</div>
+            <div class="opt"><b>B</b>Free NTO Run Club socks with every pair, plus double points for NTO Rewards members</div>
+          </div>
+          <div class="card fade" id="results">
+            <div class="res-h"><h3>Which launch offer is more appealing?</h3><span class="fit">Panel fit: <b>High</b> · 291 of 300 could answer</span></div>
+            <p class="lead"><mark>Option A wins, almost two to one.</mark>61% of 300 runner twins chose 15% off during launch week.</p>
+            <div class="dots" id="dots"></div>
+            <div class="legend"><span><i style="background:var(--blue)"></i>A: 15% off launch week</span><span><i style="background:var(--blue2)"></i>B: Free socks + double points</span><span><i style="background:#fff;box-shadow:inset 0 0 0 1.2px #c9c9d4"></i>No preference</span><span class="sp"></span><span>Every dot is a twin. Click any dot to see who it is.</span></div>
+            <div class="tbl"><div class="tr"><span>Offer</span><span>Twins</span><span>Share</span></div>
+              <div class="tr win"><span>A: 15% off Corvara during launch week</span><span>183</span><span class="bar">61%<i data-w="61"></i></span></div>
+              <div class="tr"><span>B: Free Run Club socks + double points</span><span>102</span><span class="bar">34%<i data-w="34"></i></span></div>
+              <div class="tr"><span>No preference</span><span>15</span><span class="bar">5%<i data-w="5"></i></span></div></div>
+            <div class="why">
+              <div class="theme"><small>44% of twins</small><b>A discount lowers the risk of a new shoe</b><p>“New shoes are a gamble until you’ve put real miles on them. 15% off makes trying Corvara an easy yes.”</p></div>
+              <div class="theme"><small>23% of twins</small><b>Points feel far away</b><p>“Double points sound nice, but I won’t see that value until my next pair.”</p></div>
+              <div class="theme"><small>34% of twins</small><b>Members love the Run Club extras</b><p>“I’m already in NTO Rewards. Free socks and double points feel like a thank-you.”</p></div>
+            </div>
+          </div>
+          <div class="msg fade" id="q2"></div>
+          <div class="run fade" id="run2"><span class="ring"></span><span>Testing subject lines with 300 runner twins…</span></div>
+          <div class="card subj fade" id="subj">
+            <div class="res-h"><h3>Which subject line would make you open the launch email?</h3><span class="fit">Panel fit: <b>High</b> · 296 of 300 could answer</span></div>
+            <p class="lead"><mark>Line 1 leads.</mark>Twins respond to the product name up front, then the launch-week offer.</p>
+            <div class="row"><b>1</b><span>Meet Corvara: your fastest miles start here</span><span class="bar">48%<i data-w="48"></i></span></div>
+            <div class="row"><b>2</b><span>15% off the all-new Corvara, this week only</span><span class="bar">37%<i data-w="37"></i></span></div>
+            <div class="row"><b>3</b><span>Built for every mile. Say hello to Corvara</span><span class="bar">15%<i data-w="15"></i></span></div>
+            <p class="note">Suggested: lead with line 1 and use line 2 as the reminder send 3 days later.</p>
+          </div>
+        </div>
+      </div>
+      <div class="twin" id="twin" hidden>
+        <div class="tw-h"><span class="av">JR</span><div><b>Jordan R.</b><span>Twin · 34 · Portland, OR</span></div><button class="tw-x" id="twin-x" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <div class="tw-tags"><i>Runs 4× a week</i><i>Training for a marathon</i><i>NTO Rewards member</i><i>Bought trail runners in 2025</i></div>
+        <div class="tw-pick">Chose <b>A: 15% off launch week</b></div>
+        <p>“I go through two pairs a year, so I’m picky about trying something new. A real discount in launch week gets me in the store to try Corvara on.”</p>
+      </div>
+      <div class="comp">
+        <textarea id="ask" placeholder="Ask your Twins, or describe a new study" rows="2"></textarea>
+        <div class="cbar"><button class="chip" aria-label="Attach"><svg class="i" viewBox="0 0 24 24"><path d="M15 7 8.5 13.5a2 2 0 0 0 2.8 2.8L18 9.6a4 4 0 0 0-5.7-5.7L5.7 10.5a6 6 0 0 0 8.5 8.5L20 13"/></svg></button><span class="chip"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.6 3-5.6 6-5.6s5.4 2 6 5.6M16 4.6a3.4 3.4 0 0 1 0 6.6M18 14.6c1.6.7 2.6 2.6 3 5.4"/></svg>NTO Runner Twins<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span><span class="sp"></span><span class="chip"><svg class="i" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5ZM3 13l9 5 9-5"/></svg>Corvara Launch<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span><button class="send" id="send" aria-label="Send"><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DETAILS ================= -->
+  <section class="screen" data-screen="details" hidden>
+    <div class="det"><div class="dcol">
+      <span class="uptd">Up to date</span>
+      <h1>Study Report Details</h1>
+      <div class="counts"><span>300 complete</span><span>0 partial</span><span>0 hidden</span></div>
+      <div class="sec"><h2><svg class="i car" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>Presentations</h2><p class="sub">Create and download AI-generated slide decks based on your research data</p>
+        <button class="gen">Generate<svg class="i" viewBox="0 0 24 24"><path d="M4 20 14 10M15 4v3M18 6h3M12 7h3M18 12v3"/></svg></button>
+        <div class="decks">
+          <div class="deck"><div class="tags"><i>.PPT</i><i>Auto-generated</i><span class="sp"></span>···</div><h4>Corvara Launch Offer Test</h4><p>Based on <b>300</b> twin responses</p><button>Download</button></div>
+          <div class="deck"><div class="tags"><i>.PPT</i><i>Auto-generated</i><span class="sp"></span>···</div><h4>Runner Twins: Launch Messaging</h4><p>Based on <b>300</b> twin responses</p><button>Download</button></div>
+          <div class="deck"><div class="tags"><i>.PPT</i><i>Auto-generated</i><span class="sp"></span>···</div><h4>All Charts</h4><p>Based on <b>300</b> twin responses</p><button>Download</button></div>
+        </div></div>
+      <div class="hr"></div>
+      <div class="sec"><h2><svg class="i car" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Emotional Intelligence Analysis</h2><div class="tog">Show Emotions on responses<span></span></div></div>
+      <div class="hr"></div>
+      <div class="sec"><h2><svg class="i car" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>Participant Screening</h2>
+        <div class="scr"><div class="qcard"><div class="qh"><b style="font-weight:400">Q1</b><span>300 ⊚</span></div><p>How often do you run?</p></div>
+          <div class="qres"><div class="qres-h">How often do you run?<button class="btn">Compare<svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
+            <div class="qrow"><div class="l"><span>Less than once a week</span><span>12 ⊚</span></div><div class="t"><i style="width:4%"></i></div></div>
+            <div class="qrow"><div class="l"><span>1–2 times a week</span><span>74 ⊚</span></div><div class="t"><i style="width:24.7%"></i></div></div>
+            <div class="qrow"><div class="l"><span>3–4 times a week</span><span>131 ⊚</span></div><div class="t"><i style="width:43.7%"></i></div></div>
+            <div class="qrow" style="padding-bottom:16px"><div class="l"><span>5+ times a week</span><span>83 ⊚</span></div><div class="t"><i style="width:27.7%"></i></div></div>
+          </div></div></div>
+    </div></div>
+  </section>
+</main>
+
+<script>
+const RAW = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+const q = s => document.querySelector(s);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+// ---------- 300 twin dots (183 A, 102 B, 15 no preference), deterministic shuffle ----------
+const DOTS = [];
+{ const arr = [...Array(183).fill('a'), ...Array(102).fill('b'), ...Array(15).fill('n')];
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+  const box = q('#dots');
+  arr.forEach((k, i) => { const d = document.createElement('span'); d.className = 'dot'; d.dataset.k = k; d.dataset.i = i; box.appendChild(d); DOTS.push(d); }); }
+const PICK = DOTS.findIndex((d, i) => i > 100 && d.dataset.k === 'a');   // the twin we open in the demo
+DOTS[PICK].id = 'dot-pick';
+function dots(n) { DOTS.forEach((d, i) => { const on = i < n; d.classList.toggle('in', on); d.classList.toggle(d.dataset.k, on); }); }
+async function fillDots(alive) { for (let n = 0; n <= 300; n += 12) { if (!alive()) return; dots(n); await wait(28); } dots(300); }
+
+// ---------- conversation state ----------
+const Q1 = 'Which offer would make you more likely to buy the new Corvara running shoes at launch, and why? A: 15% off Corvara during launch week. B: free NTO Run Club socks with every pair, plus double points for NTO Rewards members.';
+const Q2 = 'Rank these three subject lines for the Corvara launch email: "Meet Corvara: your fastest miles start here", "15% off the all-new Corvara, this week only", "Built for every mile. Say hello to Corvara".';
+const on = (sel, v) => q(sel).classList.toggle('on', v);
+function bars(sel, v) { document.querySelectorAll(sel + ' .bar i').forEach(b => b.style.width = v ? b.dataset.w + '%' : '0'); }
+function convo(stage) {   // 0 empty · 1 q1 asked · 2 results · 3 q2 asked · 4 subject results
+  q('#hello').hidden = stage > 0; q('#convo').hidden = stage === 0;
+  q('#q1').textContent = Q1; q('#q2').textContent = Q2;
+  on('#q1', stage >= 1); on('#run1', false); on('#asked', stage >= 1); on('#results', stage >= 2);
+  q('#run1').hidden = true; q('#run2').hidden = true;
+  dots(stage >= 2 ? 300 : 0); bars('#results', stage >= 2);
+  on('#q2', stage >= 3); q('#q2').hidden = stage < 3; on('#subj', stage >= 4); q('#subj').hidden = stage < 4; bars('#subj', stage >= 4);
+  q('#asked').hidden = stage < 1; q('#results').hidden = stage < 2;
+}
+function toBottom() { const t = q('#thread'); t.scrollTop = t.scrollHeight; }
+function twin(open) {
+  const t = q('#twin'); t.hidden = !open; DOTS.forEach(d => d.classList.remove('pick'));
+  if (!open) return;
+  const d = q('#dot-pick'), r = d.getBoundingClientRect(), c = q('.chat').getBoundingClientRect();
+  d.classList.add('pick');
+  t.style.left = Math.min(r.left - c.left - 20, c.width - 320) + 'px';
+  t.style.top = Math.max(10, r.top - c.top - t.offsetHeight - 14) + 'px';
+  if (r.top - c.top - t.offsetHeight - 14 < 10) t.style.top = (r.bottom - c.top + 14) + 'px';
+}
+
+// ---------- typing (click the box, press any key; again to finish; → finishes too) ----------
+let typing = false, skipType = false;
+const typeText = () => q('#results').hidden ? Q1 : Q2;
+function ready() { q('#send').classList.toggle('ready', !!q('#ask').value.trim()); }
+async function typeAsk(alive = () => true) {
+  const el = q('#ask'), text = typeText();
+  if (typing || el.value === text) return;
+  typing = true; skipType = false; el.focus(); el.value = '';
+  for (const ch of text) {
+    if (!alive() || skipType) break;
+    el.value += ch; el.scrollTop = el.scrollHeight; ready();
+    await wait(14 + Math.random() * 22 + (ch === ' ' ? 18 : 0));
+  }
+  if (alive() || skipType) el.value = text;
+  typing = false; ready();
+  const st = text === Q2 ? 4 : 1; if (STEP < st) STEP = st;
+}
+q('#ask').addEventListener('keydown', e => {
+  if (e.key.startsWith('Arrow') || e.key === 'Tab' || e.metaKey || e.ctrlKey) return;
+  e.preventDefault(); if (typing) skipType = true; else typeAsk();
+});
+q('#ask').addEventListener('beforeinput', e => e.preventDefault());
+
+// ---------- the study runs ----------
+async function askPanel(alive) {
+  q('#ask').value = ''; ready(); q('#ask').blur();
+  convo(0); q('#hello').hidden = true; q('#convo').hidden = false;
+  q('#q1').textContent = Q1; on('#q1', true); toBottom();
+  await wait(450); if (!alive()) return;
+  q('#run1').hidden = false; on('#run1', true); toBottom();
+  const t = q('#run1-t');
+  for (let n = 0; n <= 300; n += 25) { if (!alive()) return; t.textContent = `Asking 300 runner twins… ${n} answered`; await wait(110); }
+  if (!alive()) return;
+  q('#run1').hidden = true; q('#asked').hidden = false; on('#asked', true); toBottom();
+  await wait(500); if (!alive()) return;
+  q('#results').hidden = false; on('#results', true); toBottom();
+  await fillDots(alive); if (!alive()) return;
+  bars('#results', true);
+}
+async function askSubjects(alive) {
+  q('#ask').value = ''; ready(); q('#ask').blur(); twin(false);
+  q('#q2').hidden = false; on('#q2', true); toBottom();
+  await wait(450); if (!alive()) return;
+  q('#run2').hidden = false; on('#run2', true); toBottom();
+  await wait(1800); if (!alive()) return;
+  q('#run2').hidden = true; q('#subj').hidden = false; on('#subj', true); toBottom();
+  await wait(300); if (alive()) bars('#subj', true);
+}
+
+// ---------- screens + steps ----------
+let STEP = 0, RUN = 0, lastScreen = null;
+function show(screen) {
+  document.querySelectorAll('.screen').forEach(s => s.hidden = s.dataset.screen !== screen);
+  if (screen !== lastScreen) { const el = q(`.screen[data-screen="${screen}"]`); if (lastScreen) { el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); } lastScreen = screen; }
+  document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === screen));
+  q('#tool-name').textContent = screen === 'details' ? 'Overview' : 'Twins';
+  document.title = (screen === 'details' ? 'Details' : 'Chat') + ' · Corvara Launch Offer Study · Listen Labs';
+}
+const STEPS = [
+  /* 0 */ { screen: 'chat', set: () => { twin(false); convo(0); q('#ask').value = ''; ready(); } },
+  /* 1 */ { screen: 'chat', press: '#ask', set: () => { twin(false); convo(0); q('#ask').value = Q1; ready(); }, play: a => typeAsk(a) },
+  /* 2 */ { screen: 'chat', press: '#send', set: () => { twin(false); convo(2); q('#ask').value = ''; ready(); toBottom(); }, play: a => askPanel(a) },
+  /* 3 */ { screen: 'chat', press: '#dot-pick', set: () => { convo(2); q('#ask').value = ''; ready(); requestAnimationFrame(() => twin(true)); }, play: async () => twin(true) },
+  /* 4 */ { screen: 'chat', press: '#ask', set: () => { twin(false); convo(2); q('#ask').value = Q2; ready(); toBottom(); }, play: a => { twin(false); return typeAsk(a); } },
+  /* 5 */ { screen: 'chat', press: '#send', set: () => { twin(false); convo(4); q('#ask').value = ''; ready(); toBottom(); }, play: a => askSubjects(a) },
+  /* 6 */ { screen: 'chat', set: () => { twin(false); convo(4); toBottom(); } },
+  /* 7 */ { screen: 'details', press: '[data-tab="details"]', set: () => { q('.det').scrollTop = 0; } },
+];
+// step 4's typing needs to know it's the follow-up
+STEPS[4].play = a => { twin(false); STEP = 4; return typeAsk(a); };
+STEPS.splice(6, 1);   // no separate "results" step; Details follows the subject lines
+q('[data-tab="details"]').dataset.goStep = 6;
+
+function revealForClick(el) {
+  if (!el.offsetParent) return Promise.resolve();
+  let box = el.parentElement;
+  while (box && box !== document.body) { const o = getComputedStyle(box).overflowY; if ((o === 'auto' || o === 'scroll') && box.scrollHeight > box.clientHeight) break; box = box.parentElement; }
+  if (!box || box === document.body) return Promise.resolve();
+  const r = el.getBoundingClientRect(), c = box.getBoundingClientRect();
+  if (r.top >= c.top + 4 && r.bottom <= c.bottom - 4) return Promise.resolve();
+  box.style.scrollBehavior = 'smooth'; box.scrollTop += r.top - c.top - 120;
+  return wait(500);
+}
+function setStep(i) { RUN++; if (typing) skipType = true; STEP = i; const s = STEPS[i]; show(s.screen); if (s.set) s.set(); syncUrl(); }
+async function playStep(i) {
+  if (typing) skipType = true;
+  const my = ++RUN, alive = () => my === RUN, s = STEPS[i];
+  if (s.press) { const el = q(s.press); if (el) { await revealForClick(el); if (!alive()) return; el.classList.add('kb-press'); await wait(260); el.classList.remove('kb-press'); } }
+  if (!alive()) return;
+  STEP = i; show(s.screen); syncUrl();
+  if (s.play) await s.play(alive); else if (s.set) s.set();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go-step]');
+  if (t) { const n = +t.dataset.goStep; if (STEPS[n]) n > STEP ? playStep(n) : setStep(n); return; }
+  if (e.target.closest('#send') && q('#ask').value.trim()) { const n = q('#ask').value === Q2 ? 5 : 2; if (n > STEP) playStep(n); return; }
+  if (e.target.closest('#sug-offer') && STEP < 1) { playStep(1); return; }
+  const d = e.target.closest('.dot.in'); if (d) { if (d.id === 'dot-pick') { if (STEP < 3) playStep(3); else twin(true); } return; }
+  if (e.target.closest('#twin-x') || (!e.target.closest('#twin') && !q('#twin').hidden)) twin(false);
+});
+
+let mx = null, my0 = null;
+document.addEventListener('mousemove', e => {
+  if (mx !== null && Math.abs(e.clientX - mx) + Math.abs(e.clientY - my0) > 6) document.body.classList.remove('kb-mode');
+  mx = e.clientX; my0 = e.clientY;
+});
+addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  if (e.target.closest && e.target.closest('input, textarea') && e.target.id !== 'ask') return;
+  e.preventDefault(); document.body.classList.add('kb-mode');
+  if (e.key === 'ArrowLeft' && document.activeElement && document.activeElement.id === 'ask') document.activeElement.blur();
+  if (e.key === 'ArrowRight') STEP >= STEPS.length - 1 ? setStep(0) : playStep(STEP + 1);
+  else if (STEP > 0) setStep(STEP - 1);
+});
+
+// ---------- URLs: #chat (default) and #details ----------
+let fromHistory = false;
+function syncUrl() { if (fromHistory) return; const want = STEPS[STEP].screen === 'details' ? '#details' : ''; if ((location.hash || '') !== want) history.pushState(null, '', want || location.pathname + location.search); }
+function applyUrl() { fromHistory = true; setStep(location.hash === '#details' ? 6 : 0); fromHistory = false; }
+addEventListener('popstate', applyUrl);
+addEventListener('resize', () => { if (!q('#twin').hidden) twin(true); });
+document.body.classList.add('no-anim'); applyUrl();
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('no-anim')));
+
+if (window.self !== window.top) {
+  const b = document.createElement('button');
+  b.textContent = 'Download demo file';
+  b.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:50;padding:10px 16px;border-radius:8px;background:#0176D3;color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.2)';
+  b.onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([RAW], {type: 'text/html'})); a.download = 'listenlabs-demo.html'; document.body.appendChild(a); a.click(); a.remove(); };
+  document.body.appendChild(b);
+}
+</script>
+</body>
+</html>
