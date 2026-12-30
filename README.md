@@ -13,7 +13,7 @@ Use → to advance and ← to step back. You can mix clicks and arrow keys. → 
 | 1 | Chat tab: "What can I help you discover? Ask your Twins" |
 | 2 | Click the box and press any key: the Corvara launch-offer question types itself (press again to finish instantly) |
 | 3 | Send (or press Enter): 300 NTO runner twins answer; dot chart fills in, Option A (15% off launch week) wins 61%, share table, reasons and "What twins said" quotes |
-| 4 | Click a dot: the twin profile slides out from the right (Jordan R., 34, marathon trainer). Every dot and every quote opens its own twin with an answer that matches their pick |
+| 4 | Click a dot: the twin profile slides out from the right (Jordan R., 34, marathon trainer). Every dot and every quote opens its own twin: answer, reasoning, evidence (orders, promo response, email engagement, NTO Rewards) and profile |
 | 5 | Click the box and press any key: follow-up asking twins to rank three Corvara launch email subject lines |
 | 6 | Send: subject line ranking (15% off the new Corvara during launch week leads with 49%, Meet Corvara: your fastest miles start here is second) |
 | 7 | Details tab: Study Report Details (presentations, emotional analysis, participant screening) |

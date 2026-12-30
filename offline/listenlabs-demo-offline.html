@@ -133,6 +133,16 @@
   .twin dl{display:grid;grid-template-columns:120px 1fr;gap:10px 12px;margin:0;font-size:14px}
   .twin dt{color:#888}.twin dd{margin:0}
   .tw-panel{font-size:13.5px!important;color:#555!important}
+  .tw-why{margin:0;padding:0;list-style:none;counter-reset:w}
+  .tw-why li{counter-increment:w;position:relative;padding:0 0 12px 30px;font-size:14px;line-height:1.55;color:#333}
+  .tw-why li:before{content:counter(w);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:#eef0ff;color:var(--blue);font-size:11.5px;font-weight:600;display:grid;place-items:center}
+  .ev{display:flex;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;background:#fcfcfd}
+  .ev .ei{width:28px;height:28px;border-radius:6px;background:#f0f1ff;display:grid;place-items:center;flex:none}
+  .ev .ei svg{width:15px;height:15px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .ev b{display:block;font-size:13.5px;font-weight:500}
+  .ev span{display:block;font-size:13px;color:#555;margin-top:2px}
+  .ev em{display:block;font-style:normal;font-size:11.5px;color:#999;margin-top:4px}
+  .tw-src{font-size:12px!important;color:#999!important;margin-top:6px!important}
   /* composer */
   .comp{flex:none;width:min(820px,calc(100% - 48px));margin:0 auto 14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 10px;box-shadow:0 -12px 24px rgba(251,251,251,.9)}
   .comp textarea{width:100%;border:0;outline:0;resize:none;font:inherit;font-size:15px;color:var(--ink);background:transparent;height:46px;line-height:1.5}
@@ -266,6 +276,8 @@
         <div class="tw-body">
           <div class="tw-h"><span class="av big" id="tw-av">JR</span><div><b id="tw-name">Jordan R.</b><span id="tw-meta"></span></div></div>
           <div class="tw-sec"><small>Answer</small><div class="tw-pick" id="tw-pick"></div><p id="tw-quote"></p></div>
+          <div class="tw-sec"><small>Reasoning</small><ol class="tw-why" id="tw-why"></ol></div>
+          <div class="tw-sec"><small>Evidence</small><div id="tw-ev"></div><p class="tw-src">Twin built from NTO first-party data: orders, loyalty, email engagement and past survey answers.</p></div>
           <div class="tw-sec"><small>Profile</small><dl id="tw-prof"></dl></div>
           <div class="tw-sec"><small>Panel</small><p class="tw-panel" id="tw-panel"></p></div>
         </div>
@@ -327,6 +339,30 @@ const SAY = {
   b: ['I buy two pairs a year, so double points add up fast for me.','Free Run Club socks are a nice touch, I always need more.','As a Rewards member, the points feel like a thank-you for sticking with NTO.','I’d buy Corvara anyway, so I want the extra points for my next pair.','Socks plus points feels like more value than a one-time discount.','Double points get me closer to my next reward. That’s worth more to me.'],
   n: ['Either is fine. I’ll buy whichever shoe fits best.','Neither offer would change my decision. Fit and feel come first.','I need to try them on first. The offer won’t matter much to me.']
 };
+const EVI = { bag: '<path d="M5 8h14l-1 12H6Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>', tag: '<path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="8.5" r="1.3"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/>', chat: '<path d="M4 5h16v11H9l-5 4Z"/>' };
+const PROD = ['road trainers', 'trail runners', 'racing flats', 'stability shoes'];
+function reasoning(w, h) {
+  const pairs = 1 + h(11) % 3, member = w.tags[2].startsWith('NTO');
+  if (w.k === 'a') return [
+    'Compared both offers on a $140 shoe: 15% saves about $21 at checkout, today.',
+    member ? `Double points only pay off on a future purchase, and they buy about ${pairs} pair${pairs > 1 ? 's' : ''} of running shoes a year.` : 'Isn’t an NTO Rewards member, so double points add no value right now.',
+    'A new shoe is a risk until it has miles on it, so an upfront discount makes the first purchase easier.'];
+  if (w.k === 'b') return [
+    member ? 'As an NTO Rewards member, double points move them closer to their next reward.' : 'Would join NTO Rewards to get double points on a launch purchase.',
+    `Buys running gear ${pairs + 1}× a year, so points add up across purchases.`,
+    'Sees the free Run Club socks as a practical extra they’d buy anyway.'];
+  return ['Fit and feel decide the purchase; neither offer changes their decision.', 'Plans to try Corvara on in store before buying.', 'Waits for feedback from their run club before switching shoes.'];
+}
+function evidence(w, h) {
+  const pairs = 1 + h(11) % 3, months = 2 + h(12) % 10, member = w.tags[2].startsWith('NTO');
+  const promo = { a: `Redeemed ${2 + h(13) % 2} of 4 percent-off codes in 2026`, b: `Redeemed points on ${1 + h(13) % 2} of their last 3 orders`, n: 'Rarely uses promo codes or points' }[w.k];
+  return [
+    [EVI.bag, 'Running shoe purchases', `${pairs * 2} pairs in the last 24 months · last was ${PROD[h(14) % PROD.length]}, ${months} months ago`, 'NTO order history'],
+    [EVI.tag, 'Promotion response', promo, 'NTO order history'],
+    [EVI.mail, 'Email engagement', `Opens ${40 + h(15) % 45}% of NTO emails; clicks running content most`, 'Marketing Cloud engagement'],
+    [EVI.star, 'NTO Rewards', member ? `Member since ${2019 + h(16) % 6} · ${(800 + h(17) % 2400).toLocaleString('en-US')} points` : 'Not enrolled', 'Loyalty Management'],
+  ];
+}
 const PICKNAME = { a: 'A: 15% off launch week', b: 'B: Free socks + double points', n: 'No preference' };
 function twinData(i) {
   const k = DOTS[i].dataset.k, h = n => (i * 2654435761 + n * 40503) % 4294967296;
@@ -376,10 +412,15 @@ function twin(open, idx = PICK) {
   q('#tw-av').textContent = w.ini; q('#tw-name').textContent = w.name; q('#tw-meta').textContent = `Twin · ${w.age} · ${w.city}`;
   const pk = q('#tw-pick'); pk.className = 'tw-pick ' + w.k; pk.textContent = w.k === 'n' ? 'No preference' : 'Chose ' + PICKNAME[w.k];
   q('#tw-quote').textContent = `“${w.quote}”`;
+  const hh = n => (idx * 2654435761 + n * 40503) % 4294967296;
+  const why = idx === PICK ? ['Compared both offers on a $140 shoe: 15% saves about $21 at checkout, today.', 'Goes through two pairs a year, so double points would only pay off on the next pair.', 'Training for a spring marathon and wants to try Corvara before committing, so the discount lowers the risk.'] : reasoning(w, hh);
+  q('#tw-why').innerHTML = why.map(x => `<li>${x}</li>`).join('');
+  const ev = idx === PICK ? [[EVI.bag, 'Running shoe purchases', '4 pairs in the last 24 months · last was road trainers, 5 months ago', 'NTO order history'], [EVI.tag, 'Promotion response', 'Redeemed 3 of 4 percent-off codes in 2026', 'NTO order history'], [EVI.mail, 'Email engagement', 'Opens 71% of NTO emails; clicked “marathon training” content 6 times', 'Marketing Cloud engagement'], [EVI.star, 'NTO Rewards', 'Member since 2021 · 1,840 points', 'Loyalty Management'], [EVI.chat, 'Past survey', '“Fit and price decide which shoe I try next” (Spring 2026 runner survey)', 'Listen Labs study']] : evidence(w, hh);
+  q('#tw-ev').innerHTML = ev.map(([ic, b, v, src]) => `<div class="ev"><span class="ei"><svg viewBox="0 0 24 24">${ic}</svg></span><div><b>${b}</b><span>${v}</span><em>${src}</em></div></div>`).join('');
   q('#tw-prof').innerHTML = [['Age', w.age], ['Location', w.city], ['Running', tags[0]], ['Goal', tags[1]], ['NTO Rewards', tags[2].startsWith('NTO') ? 'Member' : 'Not a member']].map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
   const cnt = { a: 183, b: 102, n: 15 }[w.k];
   q('#tw-panel').textContent = `One of ${cnt} twins in the NTO Runner Twins panel who ${w.k === 'n' ? 'had no preference' : 'chose ' + (w.k === 'a' ? 'A' : 'B')}.`;
-  if (t.dataset.idx !== String(idx)) { const bd = q('.tw-body'); bd.classList.remove('swap'); void bd.offsetWidth; bd.classList.add('swap'); }
+  if (t.dataset.idx !== String(idx)) { const bd = q('.tw-body'); bd.scrollTop = 0; bd.classList.remove('swap'); void bd.offsetWidth; bd.classList.add('swap'); }
   t.dataset.idx = idx; DOTS[idx].classList.add('pick');
   if (STEP === 2) STEP = 3;            // opening any twin counts as the "click a dot" step
 }
